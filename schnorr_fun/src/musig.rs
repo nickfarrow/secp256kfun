@@ -192,10 +192,12 @@ impl<T: Copy> AggKey<T> {
 impl AggKey<Normal> {
     /// Convert the key into a [BIP340] AggKey.
     ///
-    /// This is the [BIP340] x-only version of the key which you can put in a segwitv1 output
-    /// and create/verify [BIP340] signatures under.
+    /// This is the [BIP340] x-only version of the key which you can create/verify [BIP340]
+    /// signatures under. Before using it in a segwit v1 output, apply a [BIP86] tweak (`tr(KEY)`)
+    /// so the output has no hidden script path.
     ///
     /// [BIP340]: https://bips.xyz/340
+    /// [BIP86]: https://bips.xyz/86
     pub fn into_xonly_key(self) -> AggKey<EvenY> {
         let (agg_key, needs_negation) = self.agg_key.into_point_with_even_y();
         let mut tweak = self.tweak;

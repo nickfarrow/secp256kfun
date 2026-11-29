@@ -651,6 +651,11 @@ pub enum VerifyAggInputError {
     /// This contributor's input was not faithfully included in the aggregated input.
     ContributionDidntMatch,
     /// A key contribution had an invalid proof of possession.
+    ///
+    /// If the aggregated input came from a [`Coordinator`], which checks every proof of possession
+    /// in [`Coordinator::add_input`], an invalid one means the coordinator is faulty, not the
+    /// contributor in slot `from`. The same holds when this error is wrapped by `encpedpop` or
+    /// `certpedpop`.
     InvalidProofOfPossession {
         /// The contributor slot whose PoP failed.
         from: u32,

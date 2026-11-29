@@ -58,8 +58,7 @@ API changes (chilldkg):
 - `&'static str` errors are replaced with typed enums across chilldkg; broad
   errors are split into per-function variants. `EncryptionCheckError` is a
   shared sub-enum between aux and share-receiver verify paths.
-- The PoP message domain separator is now `"BIP DKG/pop message"`, matching
-  the BIP DKG draft. Wire-incompatible with older PoPs.
+- The PoP message domain separator is now `"BIP DKG/pop message"`, the same string as the BIP DKG draft. Only the string matches: the draft uses it as the BIP340 tag prefix and signs the 4-byte participant index, while `simplepedpop` uses it as a message prefix and signs a parity byte followed by the slot index. PoPs are not interchangeable with the draft's. Wire-incompatible with older PoPs.
 
 Other:
 
